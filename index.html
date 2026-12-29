@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APEX GP 26 — Photoreal F1 Engine</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="app">
+    <canvas id="webgl"></canvas>
+    <div id="vignette"></div>
+
+    <!-- Broadcast HUD -->
+    <div id="hud">
+      <div id="top-bar">
+        <div class="pill">
+          <div class="stat"><span class="lbl">LAP</span><span class="val tabular" id="hud-lap">1/3</span></div>
+          <div class="div"></div>
+          <div class="stat"><span class="lbl">TIME</span><span class="val tabular" id="hud-time">0:00.000</span></div>
+          <div class="div"></div>
+          <div class="stat"><span class="lbl">CAR</span><span class="val" id="hud-asset">APEX F1-26</span></div>
+          <div class="div"></div>
+          <div class="stat"><span class="lbl">HDRI</span><span class="val" id="hud-hdr">PROCEDURAL</span></div>
+        </div>
+        <div class="actions">
+          <button id="btn-cam" class="hud-btn" title="Switch camera (C)">CHASE</button>
+          <button id="btn-line" class="hud-btn active" title="Toggle racing line (L)">LINE</button>
+          <button id="btn-bloom" class="hud-btn active" title="Toggle bloom">BLOOM</button>
+          <button id="btn-reset" class="hud-btn" title="Reset to grid (R)">RESET</button>
+        </div>
+      </div>
+
+      <div id="toast"></div>
+
+      <div id="pause-overlay">
+        <div class="pause-card">
+          <div class="pause-title">PAUSED</div>
+          <div class="pause-sub">W/↑ Throttle · S/↓ Brake / Reverse · A/D Steer · Shift/Space ERS · E/F DRS · C Cam · L Line · R Reset</div>
+          <button id="btn-resume" class="hud-btn active">RESUME (ESC / P)</button>
+        </div>
+      </div>
+
+      <div id="telemetry">
+        <div id="rpm-strip"></div>
+        <div class="core">
+          <div class="gear-box"><span class="lbl">GEAR</span><span id="hud-gear" class="tabular">N</span></div>
+          <div class="spd-box"><span id="hud-speed" class="tabular">0</span><span class="lbl">KM/H</span></div>
+        </div>
+        <div class="sys-row">
+          <div id="drs-pill" class="drs-pill">DRS</div>
+          <div class="ers-track"><div id="ers-fill"></div></div>
+        </div>
+      </div>
+    </div>
+
+    <div id="drop-banner">DROP .GLB F1 CAR OR .HDR ENVIRONMENT TO LOAD LIVE</div>
+    <div id="drop-overlay"><span>RELEASE .GLB / .HDR TO LOAD LIVE</span></div>
+  </div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
